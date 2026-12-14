@@ -1,0 +1,85 @@
+# Homework 1: Even or Odd Without `if` Statements 🔢
+
+## 📝 Description
+
+A C++ console application that determines whether a given positive integer is **even** (`1`) or **odd** (`0`) using three different mathematical constraints—without relying on conditional statements (`if`/`else`):
+
+1. Using **only `% 2`**
+2. Using **only `% 10`**
+3. Using **only `/ 2`**
+
+## 🏗️ Architecture & Logic Breakdown
+
+### 1. Using `% 2` (Direct Remainder Check)
+* **Concept:** Dividing any even integer by `2` leaves a remainder of `0`, while odd integers leave a remainder of `1`.
+* **Expression:** `bool is_even_1 = (num % 2 == 0);`
+
+### 2. Using `% 10` (Last Digit Extraction)
+* **Concept:** A number's parity (even or odd) depends entirely on its rightmost digit (the units place). Applying `% 10` extracts that single digit (`0`–`9`).
+* **Expression:** Extract `last_digit = numb % 10`, then check if it matches any of the five even single digits (`0`, `2`, `4`, `6`, or `8`) using logical `||`.
+
+### 3. Using `/ 2` (Integer Truncation Detection)
+* **Concept:** In C++, dividing an `int` by `2` truncates (discards) the `.5` decimal part for odd numbers. Multiplying the truncated half back by `2` restores the original value **only** if the number was even.
+* **Expression:** Store `int half = number / 2;`, then verify `(half * 2 == number)`.
+
+## ⚠️ Edge Case & Clean Code Notes
+
+* **Consistent Boolean Output:** All three checks normalize the output so that `1` (`true`) always means **even** and `0` (`false`) always means **odd**.
+* **Negative Numbers (Edge Case):** Methods 1 and 3 work properly for negative integers as well, whereas Method 2 assumes positive inputs because `% 10` in C++ preserves the negative sign (e.g., `-14 % 10 == -4`).
+
+## 💻 My Solution (`homework.cpp`)
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    int num;
+    int numb;
+    int number;
+
+    // 1. Using % 2
+    cout << "Enter the number: ";
+    cin >> num;
+
+    bool is_even_1 = (num % 2 == 0);
+    cout << "Is it even? " << is_even_1 << endl;
+
+    // 2. Using % 10
+    cout << "Enter the number: ";
+    cin >> numb;
+
+    int last_digit = numb % 10;
+    bool is_even_2 = (last_digit == 0) || (last_digit == 2) || (last_digit == 4) || (last_digit == 6) || (last_digit == 8);
+    cout << "Is it even? " << is_even_2 << endl;
+
+    // 3. Using / 2
+    cout << "Enter the number: ";
+    cin >> number;
+
+    int half = number / 2;
+    bool is_even_3 = (half * 2 == number);
+    cout << "Is it even? " << is_even_3 << endl;
+
+    return 0;
+}
+```
+
+## ⚙️ How to Compile & Run
+
+```bash
+g++ homework.cpp -o homework
+./homework
+```
+
+## 🖥️ Sample Output
+
+```text
+Enter the number: 7
+Is it even? 0
+Enter the number: 15
+Is it even? 0
+Enter the number: 20
+Is it even? 1
+```
