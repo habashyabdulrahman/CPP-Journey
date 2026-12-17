@@ -1,0 +1,72 @@
+# Homework 3: Sum of Last 3 Digits 🔢
+
+## 📝 Description
+
+A C++ console application that reads an integer from the user and calculates the sum of its **last 3 digits** (ones + tens + hundreds).
+
+## 🏗️ Logic Breakdown (Peeling Digits from Right to Left)
+
+Using integer division and modulus with `10`, we extract one digit at a time from the right:
+
+1. **`number % 10`** — Extracts the current rightmost digit.
+2. **`number = number / 10`** (or `number /= 10`) — Removes the rightmost digit and updates the variable so the next digit shifts into the ones place.
+
+### Step-by-Step Trace (`number = 1234`)
+
+* **Ones:** `1234 % 10 = 4`, then `1234 / 10 = 123`
+* **Tens:** `123 % 10 = 3`, then `123 / 10 = 12`
+* **Hundreds:** `12 % 10 = 2`
+* **Sum:** `4 + 3 + 2 = 9`
+
+## ⚠️ Key Takeaways & Compiler Warnings
+
+* **Short Numbers (Edge Case):** No `if` statements are needed for numbers with fewer than 3 digits (e.g., `15`). Once all digits are removed, integer division yields `0`, and `0 % 10` safely evaluates to `0` (`5 + 1 + 0 = 6`).
+* **Reassignment Trap:** Writing `number / 10;` alone discards the result without modifying `number`. You must assign it back using `number = number / 10;`.
+* **Catching Silent Bugs:** Compiling with `-Wall -Wextra` enables compiler warnings (like `statement has no effect`) to catch logic mistakes that are valid C++ syntax.
+
+## 💻 My Solution (`homework.cpp`)
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    int number;
+
+    cout << "Enter The Number: ";
+    cin >> number;
+
+    int ones = number % 10;
+    number = number / 10;
+
+    int tens = number % 10;
+    number = number / 10;
+
+    int hundreds = number % 10;
+
+    int result = ones + tens + hundreds;
+
+    cout << "The sum of the last 3 digits is: " << result << endl;
+
+    return 0;
+}
+```
+
+## ⚙️ How to Compile & Run
+
+```bash
+g++ -Wall -Wextra homework.cpp -o homework
+./homework
+```
+
+## 🖥️ Sample Test Cases
+
+| Input | Last 3 Digits | Output |
+| :--- | :--- | :--- |
+| `15` | `0`, `1`, `5` | `6` |
+| `125` | `1`, `2`, `5` | `8` |
+| `1000` | `0`, `0`, `0` | `0` |
+| `1001` | `0`, `0`, `1` | `1` |
+| `1234` | `2`, `3`, `4` | `9` |
+| `99999` | `9`, `9`, `9` | `27` |
