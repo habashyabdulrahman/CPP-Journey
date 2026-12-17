@@ -1,0 +1,67 @@
+# Homework 2: Averages & Ratios 📊
+
+## 📝 Description
+A C++ console application that reads **5 numbers** from the user and computes:
+1. **A)** The overall average of all 5 numbers.
+2. **B)** The sum of the first 3 numbers divided by the sum of the last 2 numbers.
+3. **C)** The average of the first 3 numbers divided by the average of the last 2 numbers.
+
+## 🧮 Mathematical Analysis
+1. **What is the math relation between B and C?**
+   $$C = \frac{\text{sum}_1 / 3}{\text{sum}_2 / 2} = \frac{\text{sum}_1}{\text{sum}_2} \times \frac{2}{3} = \frac{2}{3}B$$
+   **C** is always equal to **two-thirds ($\frac{2}{3}$)** of **B**, regardless of the input values.
+
+2. **Is there any relation between A and C?**
+   **No.** **B** and **C** depend only on the *ratio* between the two groups, whereas **A** depends on the *actual magnitude* of the numbers (e.g., multiplying all inputs by 10 multiplies **A** by 10, while **B** and **C** remain unchanged).
+
+## 🏗️ Architecture & Key Takeaways
+* **Data Types (`double`):** Used `double` for all inputs and intermediate sums to preserve decimal precision and avoid integer division truncation.
+* **Execution Order (Sequential Flow):** Calculations (`sum_first_3`, `sum_last_2`) must be placed **after** `cin` so they use the actual user inputs rather than uninitialized **Garbage Values**.
+* **Clean Modular Variables:** Breaking the equations into clear intermediate variables (`sum_first_3`, `average_first_3`, etc.) improves readability and prevents operator precedence bugs.
+
+## 💻 My Solution (`homework.cpp`)
+```cpp
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    double n1, n2, n3, n4, n5;
+
+    cout << "Enter the numbers: ";
+    cin >> n1 >> n2 >> n3 >> n4 >> n5;
+
+    double sum_first_3 = n1 + n2 + n3;
+    double sum_last_2 = n4 + n5;
+
+    // A) Overall average
+    double average = (sum_first_3 + sum_last_2) / 5;
+    cout << "The Average is: " << average << endl;
+
+    // B) Sum of first 3 / Sum of last 2
+    double division_two_sums = sum_first_3 / sum_last_2;
+    cout << "Division TWO Sums is: " << division_two_sums << endl;
+
+    // C) Average of first 3 / Average of last 2
+    double average_first_3 = sum_first_3 / 3;
+    double average_last_2 = sum_last_2 / 2;
+    double average_two_sums = average_first_3 / average_last_2;
+    cout << "Average TWO Sums is: " << average_two_sums << endl;
+
+    return 0;
+}
+```
+
+## ⚙️ How to Compile & Run
+```bash
+g++ homework.cpp -o homework
+./homework
+```
+
+## 🖥️ Sample Output
+```text
+Enter the numbers: 1 2 3 4 5
+The Average is: 3
+Division TWO Sums is: 0.666667
+Average TWO Sums is: 0.444444
+```
