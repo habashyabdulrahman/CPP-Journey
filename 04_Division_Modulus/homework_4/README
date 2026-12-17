@@ -1,0 +1,68 @@
+# Homework 4: 4th Digit from the Right 🔢
+
+## 📝 Description
+
+A C++ console application that reads an integer from the user and prints the **4th digit from the right** (the thousands place). If the number has fewer than 4 digits, it prints `0`.
+
+## 🏗️ Logic Breakdown (Shift Right, Then Extract)
+
+Instead of peeling digits one by one, we can isolate the 4th digit in two simple steps:
+
+1. **`number / 1000`** — Discards the rightmost 3 digits (ones, tens, and hundreds), shifting the 4th digit into the ones place.
+2. **`% 10`** — Extracts the new rightmost digit (discarding any higher digits like ten-thousands or hundred-thousands).
+
+Combined expression:
+```cpp
+int fourth_digit = (number / 1000) % 10;
+```
+
+### Step-by-Step Trace (`number = 654321`)
+* **Shift Right:** `654321 / 1000 = 654`
+* **Extract Ones:** `654 % 10 = 4`
+
+## ⚠️ Key Takeaways & Clean Code Notes
+
+* **Short Numbers (Edge Case):** No `if` statements are needed for numbers smaller than `1000` (e.g., `15` or `125`). Integer division automatically returns `0`, and `0 % 10` evaluates to `0`.
+* **Why `% 10` Is Mandatory:** Dividing by `1000` alone passes inputs up to 4 digits (like `1234`), but fails on 5+ digit numbers (e.g., `654321 / 1000` gives `654` instead of `4`).
+* **Single-Responsibility Variable Names:** Avoid reusing `number` to store the extracted digit. Keeping each variable tied to one clear meaning preserves the original input and makes the code easier to read and debug.
+* **Avoiding Premature Optimization:** Declaring a clear `int` variable like `fourth_digit` (4 bytes) has virtually zero runtime cost—modern compilers optimize temporary variables into CPU registers—while dramatically improving readability.
+
+## 💻 My Solution (`homework.cpp`)
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    int number;
+
+    cout << "Enter the number: ";
+    cin >> number;
+
+    int fourth_digit = (number / 1000) % 10;
+
+    cout << "The 4th digit is: " << fourth_digit << endl;
+
+    return 0;
+}
+```
+
+## ⚙️ How to Compile & Run
+
+```bash
+g++ -Wall -Wextra homework.cpp -o homework
+./homework
+```
+
+## 🖥️ Sample Test Cases
+
+| Input | After `/ 1000` | After `% 10` (Output) |
+| :--- | :--- | :--- |
+| `15` | `0` | `0` |
+| `125` | `0` | `0` |
+| `1000` | `1` | `1` |
+| `5001` | `5` | `5` |
+| `1234` | `1` | `1` |
+| `654321` | `654` | `4` |
+| `99999` | `99` | `9` |
