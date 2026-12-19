@@ -1,0 +1,68 @@
+# Homework 5: Extract the Fractional Part 🔢
+
+## 📝 Description
+
+A C++ console application that reads two numbers (`a` and `b`), divides them (`a / b`), and prints **only the fractional part** (the digits after the decimal point).
+
+## 🏗️ Logic Breakdown (Full Result Minus Whole Part)
+
+Instead of trying to use `%` (which only works on integers in C++), we separate the decimal part in three clean steps:
+
+1. **Compute the full division:** Store `first_number / second_number` in a `double` to keep the fractional digits.
+2. **Isolate the whole part:** Assign the `double` result to an `int` variable. C++ automatically truncates (drops) everything after the decimal point.
+3. **Subtract:** Subtract the integer part from the full result (`division_result - whole_part`) to leave only the fractional part.
+
+### Step-by-Step Trace (`first_number = 201`, `second_number = 25`)
+
+* **Full division:** `201.0 / 25.0 = 8.04`
+* **Whole part (`int`):** `8`
+* **Fraction part:** `8.04 - 8 = 0.04`
+
+## ⚠️ Key Takeaways & Clean Code Notes
+
+* **Subtraction Order Matters:** Doing `whole_part - division_result` produces a negative value (`-0.04`). Always subtract the whole part **from** the full division result.
+* **Declare Variables Where Used:** Initializing `division_result`, `whole_part`, and `fraction_part` right when they are calculated prevents accidental garbage values and improves readability.
+* **Why `double` Inputs?** Using `double` avoids integer division truncation during `a / b` and allows the program to handle decimal inputs as well as integers.
+* **Division by Zero (Future Edge Case):** Entering `0` as the second number is not guarded yet, as conditional statements (`if`) are covered in a later lesson.
+
+## 💻 My Solution (`homework.cpp`)
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    double first_number, second_number;
+
+    cout << "Enter the first number: ";
+    cin >> first_number;
+
+    cout << "Enter the second number: ";
+    cin >> second_number;
+
+    double division_result = first_number / second_number;
+    int whole_part = division_result;
+    double fraction_part = division_result - whole_part;
+
+    cout << "The fraction part is: " << fraction_part << endl;
+
+    return 0;
+}
+```
+
+## ⚙️ How to Compile & Run
+
+```bash
+g++ -Wall -Wextra homework.cpp -o homework
+./homework
+```
+
+## 🖥️ Sample Test Cases
+
+| First Number | Second Number | Full Division | Output (Fraction Part) |
+| :--- | :--- | :--- | :--- |
+| `201` | `25` | `8.04` | `0.04` |
+| `10` | `4` | `2.5` | `0.5` |
+| `10` | `2` | `5` | `0` |
+| `7` | `3` | `2.33333` | `0.333333` |
